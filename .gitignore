@@ -1,0 +1,13 @@
+# Generated site output and local tooling
+node_modules/
+dist/
+build/
+.cache/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
