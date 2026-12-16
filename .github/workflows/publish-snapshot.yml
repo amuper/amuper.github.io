@@ -1,0 +1,44 @@
+name: Publish AirHelper snapshot
+
+concurrency:
+  group: airhelper-recovery-snapshot
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      locale:
+        description: Comma-separated locales to publish
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    env:
+      AIRHELPER_API_ORIGIN: ${{ vars.AIRHELPER_API_ORIGIN }}
+      AIRHELPER_LOCALES: ${{ inputs.locale }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check publisher syntax
+        run: |
+          node --check scripts/publish-snapshot.mjs
+          node --check snapshot.js
+          node scripts/test-publisher-origin.mjs
+      - name: Generate published snapshot
+        run: node scripts/publish-snapshot.mjs
+      - name: Validate generated snapshots
+        run: node scripts/validate-snapshots.mjs
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/
+          git diff --cached --quiet || git commit -m "chore: publish AirHelper configuration snapshot"
+          git push

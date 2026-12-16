@@ -3,28 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AirHelper project entry point, downloads, documentation, and service status.">
-  <title>AirHelper</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self';">
+  <meta id="site-description" name="description" content="AirHelper project entry point, downloads, documentation, and service status.">
+  <title data-site-name>AirHelper</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
     <header class="hero">
-      <p class="eyebrow">AirHelper Organization</p>
-      <h1>AirHelper</h1>
-      <p class="lead">A focused network client and service platform built around transparent releases, reliable operations, and clear project boundaries.</p>
+      <p class="eyebrow" data-content="eyebrow">AirHelper Organization</p>
+      <h1 data-site-name>AirHelper</h1>
+      <p class="lead" data-content="headline">A focused network client and service platform built around transparent releases, reliable operations, and clear project boundaries.</p>
       <nav class="actions" aria-label="Primary links">
-        <a class="button primary" href="https://github.com/airhelperhq/FlClash">Client source</a>
-        <a class="button" href="https://github.com/airhelperhq/airhelperhq.github.io">Repository</a>
+        <a id="client-link" class="button primary" href="https://github.com/amuper/FlClash" data-i18n="action.client_source">Client source</a>
+        <a class="button" href="https://github.com/amuper/amuper.github.io" data-i18n="action.repository">Repository</a>
       </nav>
     </header>
     <section class="grid" aria-label="Project links">
-      <a class="tile" href="https://github.com/airhelperhq/FlClash"><span>01</span><strong>FlClash</strong><small>Open client development and releases</small></a>
-      <a class="tile" href="https://github.com/airhelperhq/Notices"><span>02</span><strong>Notices</strong><small>Licenses, SBOMs, and release materials</small></a>
-      <a class="tile" href="https://github.com/airhelperhq/Docs"><span>03</span><strong>Documentation</strong><small>Architecture and operating references</small></a>
-      <a class="tile" href="https://github.com/airhelperhq"><span>04</span><strong>Organization</strong><small>Source repositories and project updates</small></a>
+      <a id="tile-client" class="tile" href="https://github.com/amuper/FlClash"><span>01</span><strong data-i18n="project.client">FlClash</strong><small data-i18n="project.client_summary">Open client development and releases</small></a>
+      <a id="tile-notices" class="tile" href="https://github.com/amuper/Notices"><span>02</span><strong data-i18n="project.notices">Notices</strong><small data-i18n="project.notices_summary">Licenses, SBOMs, and release materials</small></a>
+      <a id="tile-docs" class="tile" href="https://github.com/amuper/Docs"><span>03</span><strong data-i18n="project.docs">Documentation</strong><small data-i18n="project.docs_summary">Architecture and operating references</small></a>
+      <a id="tile-org" class="tile" href="https://github.com/amuper"><span>04</span><strong data-i18n="project.organization">Organization</strong><small data-i18n="project.organization_summary">Source repositories and project updates</small></a>
     </section>
-    <footer><span>AirHelper</span><span>Source-first infrastructure and client tooling</span></footer>
+    <section class="status-band" aria-label="Service status">
+      <div><p class="eyebrow" data-content="status_label">Service status</p><strong id="status-value" data-i18n="status.unknown">Unknown</strong><p id="status-detail"></p></div>
+      <div><p class="eyebrow" data-content="notice_label">Notices</p><div id="notice-list"><p data-i18n="empty.notices">No published notices.</p></div></div>
+    </section>
+    <section class="releases" aria-label="Releases"><p class="eyebrow" data-content="release_label">Releases</p><div id="release-list"><p data-i18n="empty.releases">No published releases.</p></div></section>
+    <footer><span data-site-name>AirHelper</span><span data-content="footer">Source-first infrastructure and client tooling</span><nav id="footer-links" aria-label="Footer links"></nav></footer>
   </main>
+  <script src="snapshot.js"></script>
 </body>
 </html>
